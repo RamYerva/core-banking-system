@@ -49,6 +49,17 @@ public class JwtService {
 				   .compact();
 	}
 	
+	public String generatForgotPasswordResetToken(String email) {
+		
+		return Jwts.builder()
+				.setSubject(email)
+				.claim("type","PASSWORD_RESET")
+				.setIssuedAt(new Date())
+		        .setExpiration(new Date(System.currentTimeMillis() + 15 * 60 * 1000))
+		        .signWith(getSignInKey(), SignatureAlgorithm.HS256)
+		        .compact();
+	}
+	
 	
 	
 	public Claims extractClaims(String token) {
